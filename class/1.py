@@ -1,29 +1,54 @@
-# Parent class - general animal
-class Animal:
-    def __init__(self, name):
-        self.name = name
+class Car:
+    total_car = 0
 
-    def eat(self):
-        return f"{self.name} is eating"
+    def __init__(self, brand, model):
+        self.__brand = brand
+        self.__model = model
+        Car.total_car += 1
 
-    def sleep(self):
-        return f"{self.name} is sleeping"
+    def get_brand(self):
+        return self.__brand + " !"
+
+    def full_name(self):
+        return f"{self.__brand} {self.__model}"
+
+    def fuel_type(self):
+        return "Petrol or Diesel"
+
+    @staticmethod
+    def general_description():
+        return "Cars are the means of transport"
+
+    @property
+    def model(self):
+        return self.__model
 
 
-# Child class - specific animal
-class Dog(Animal):
-    def bark(self):
-        return f"{self.name} says woof!"
+class ElectricCar(Car):
+    def __init__(self, brand, model, battersize):
+        super().__init__(brand, model)
+        self.battersize = battersize
+
+    def fuel_type(self):
+        return "Electric Charge"
 
 
-# Create a dog - using positional argument
-my_dog = Dog("Buddy")
-# Or with named argument
-my_dog2 = Dog(name="Max")
+# my_tesla = ElectricCar("Tesla", "Model S", "85kwh")
 
-# Dog can do animal things (inherited)
-print(my_dog.eat())  # Buddy is eating
-print(my_dog.sleep())  # Buddy is sleeping
+my_car = Car("Tata", "Safari")
+# my_car.model = "City"
+Car("Tata", "Nexon")
 
-# Dog can also do dog things
-print(my_dog.bark())  # Buddy says woof!
+print(my_car.model)
+
+# Car("Tata", "Nexon")
+
+# print(my_car.general_description())
+# print(Car.general_description())
+
+# print(my_tesla.full_name())
+
+# print(my_tesla.fuel_type())
+# print(safari.fuel_type())
+
+# print(Car.total_car)

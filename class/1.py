@@ -35,11 +35,16 @@ class ElectricCar(Car):
 
 # my_tesla = ElectricCar("Tesla", "Model S", "85kwh")
 
-my_car = Car("Tata", "Safari")
-# my_car.model = "City"
-Car("Tata", "Nexon")
+# print(isinstance(my_tesla, Car))
+# print(isinstance(my_tesla, ElectricCar))
 
-print(my_car.model)
+
+# my_car.model = "City"
+
+# my_car = Car("Tata", "Safari")
+# Car("Tata", "Nexon")
+
+# print(my_car.model)
 
 # Car("Tata", "Nexon")
 
@@ -52,3 +57,23 @@ print(my_car.model)
 # print(safari.fuel_type())
 
 # print(Car.total_car)
+
+
+class Battery:
+    def battery_info(self):
+        return "This is Battery"
+
+
+class Engine:
+    def engine_info(self):
+        return "This is Engine"
+
+
+class ElectricCar2(Battery, Engine, Car):
+    pass
+
+
+my_new_tesla = ElectricCar2("Tesla", "Model S")
+
+print(my_new_tesla.engine_info())
+print(my_new_tesla.battery_info())
